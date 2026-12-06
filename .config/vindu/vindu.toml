@@ -45,6 +45,11 @@ foreground = "#f8f8f2"
 inactive = "#545454"
 active = "#82aaff"
 
+[ui.bar.workspaces]
+app_icon = true
+app_icon_opacity = 0.35
+app_icon_scale = 1.0
+
 [ui.bar.weather]
 latitude = 56.9496
 longitude = 24.1052
@@ -126,6 +131,7 @@ rules = [
   { match = { bundle_id = "org.mozilla.firefox" }, workspace = 2 },
   { match = { bundle_id = "com.brave.Browser" }, workspace = 2 },
   { match = { bundle_id = "com.mitchellh.ghostty" }, workspace = 1 },
+  { match = { bundle_id = "com.superlogical.rex" }, workspace = 1 },
   { match = { bundle_id = "dev.zed.Zed" }, workspace = 3 },
   { match = { bundle_id = "com.anthropic.claudefordesktop" }, workspace = 3 },
 ]
