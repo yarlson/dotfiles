@@ -5,6 +5,9 @@ local opt = vim.opt
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- Detect .h files as C instead of C++
+vim.g.c_syntax_for_h = true
+
 -- Editor settings
 local editor_opts = {
   autoindent = true,

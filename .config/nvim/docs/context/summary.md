@@ -33,8 +33,8 @@ A Neovim configuration optimized for DevOps, infrastructure, and backend develop
 ## Capabilities
 
 - **Infrastructure**: Terraform/Terragrunt LSP + formatting, Ansible LSP + linting, Docker LSP + hadolint, Kubernetes/Helm YAML schemas, shell scripting (shellcheck, shfmt)
-- **Languages**: Go, Python, Zig, Lua, JS/TS, PHP, SQL, Bash, Yar
-- **Debugging**: DAP with UI for Go (Delve), Python (debugpy), Zig (LLDB)
+- **Languages**: C, Go, Python, Zig, Lua, JS/TS, PHP, SQL, Bash, Yar
+- **Debugging**: DAP with UI for C/C++ and Zig (LLDB via `xcrun lldb-dap`), Go (Delve), Python (debugpy)
 - **Testing**: Neotest for Go and Python with DAP integration
 - **Git**: Gitsigns (hunk ops), Neogit (magit-like UI), git-conflict (merge resolution)
 - **Navigation**: Telescope (fuzzy finder + project picker), Harpoon (file marks), Neo-tree (explorer)

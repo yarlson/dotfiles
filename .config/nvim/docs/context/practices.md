@@ -14,11 +14,13 @@
 - Mason installs and enables configured language servers; its bin directory is first in Neovim's PATH
 - Mason npm package installs pass `--min-release-age=0` so registry-pinned server versions are not blocked by the user's global npm release-age guard
 - ESLint is explicitly excluded from document formatting capability
+- LSP keymaps are set in a `LspAttach` autocmd, not a config `on_attach`, so the `on_attach` that nvim-lspconfig ships for a server (for example clangd's `LspClangdSwitchSourceHeader`) still runs
 
 ## Formatting
 
 - Conform handles all formatting with format-on-save (BufWritePre autocmd)
 - Custom formatters defined inline: zigfmt, php_cs_fixer, terragrunt_fmt, ansible_lint
+- C and C++ use clang-format with `--fallback-style=none`: files change only when the project has a `.clang-format`
 - Infrastructure YAML subtypes (yaml.ansible, yaml.gitlab, etc.) have dedicated formatter assignments
 
 ## Filetype Detection
@@ -42,6 +44,7 @@
 - DAP UI auto-opens on debug session start and auto-closes on termination
 - Debug keymaps are conditionally registered only when DAP is available
 - Python debugpy expects virtualenv at `~/.virtualenvs/debugpy/`
+- C, C++, and Zig share one `lldb` adapter that runs `xcrun lldb-dap` (Xcode)
 - Neotest uses pytest runner for Python tests
 
 ## Editor Defaults

@@ -59,14 +59,42 @@ return {
         }
       end
 
+      -- LLDB adapter shared by C, C++, and Zig; xcrun runs the Xcode lldb-dap, which uses Apple's signed debugserver.
+      dap.adapters.lldb = {
+        type = 'executable',
+        command = 'xcrun',
+        args = { 'lldb-dap' },
+        name = 'lldb',
+      }
+
+      -- Configure C debugging
+      local function setup_c_adapter()
+        dap.configurations.c = {
+          {
+            name = 'Launch Executable',
+            type = 'lldb',
+            request = 'launch',
+            program = function()
+              return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+            end,
+            args = function()
+              return vim.split(vim.fn.input 'Arguments: ', ' ', { trimempty = true })
+            end,
+            cwd = '${workspaceFolder}',
+            stopOnEntry = false,
+          },
+          {
+            name = 'Attach to Process',
+            type = 'lldb',
+            request = 'attach',
+            pid = require('dap.utils').pick_process,
+          },
+        }
+        dap.configurations.cpp = dap.configurations.c
+      end
+
       -- Configure Zig debugging
       local function setup_zig_adapter()
-        dap.adapters.lldb = {
-          type = 'executable',
-          command = '/usr/bin/lldb-vscode',
-          name = 'lldb',
-        }
-
         dap.configurations.zig = {
           {
             name = 'Launch Zig Program',
@@ -86,6 +114,7 @@ return {
       -- Set up all debug adapters
       setup_go_adapter()
       setup_python_adapter()
+      setup_c_adapter()
       setup_zig_adapter()
     end,
   },

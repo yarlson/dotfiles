@@ -73,6 +73,8 @@ These keys are set for a buffer when a language server attaches. Each action req
 | `<leader>rn` | Rename Symbol        | Rename symbol across project  |
 | `<leader>ca` | Code Action          | Show available code actions   |
 | `<leader>f`  | Format Document      | Format asynchronously via LSP |
+| `<leader>ih` | Toggle Inlay Hints   | Show/hide inline type hints   |
+| `<leader>ch` | Switch Source/Header | C/C++ only (clangd)           |
 
 ### Diagnostics (Trouble)
 
@@ -152,7 +154,8 @@ These buffer-local keys are set when an LSP server attaches and DAP is available
 
 - Go: Delve (`dlv`)
 - Python: debugpy; `nvim-dap-python` is configured to use `~/.virtualenvs/debugpy/bin/python`
-- Zig: LLDB at `/usr/bin/lldb-vscode`; prompts for the executable to launch
+- C/C++: LLDB (`xcrun lldb-dap` from Xcode); launch prompts for the executable and arguments, attach picks a process
+- Zig: LLDB (`xcrun lldb-dap` from Xcode); prompts for the executable to launch
 
 The DAP UI opens when a session starts and closes when it terminates or exits.
 
@@ -263,6 +266,7 @@ Markdown buffers automatically disable nvim-cmp. Buffer-local nvim-cmp settings 
 
 ### Programming Languages
 
+- **C**: LSP (clangd with clang-tidy), debugging (lldb-dap), formatting (clang-format, only when the project has `.clang-format`); `.h` files open as C
 - **Go**: LSP (gopls), debugging (delve), testing, formatting
 - **Python**: LSP (pyright), debugging (debugpy), testing, formatting (black)
 - **JavaScript/TypeScript**: LSP (ts_ls), formatting (prettier)

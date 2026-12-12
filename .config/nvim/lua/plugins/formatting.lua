@@ -4,6 +4,10 @@ return {
     config = function()
       -- Define custom formatters
       local custom_formatters = {
+        clang_format = {
+          -- Leave files untouched unless the project has a .clang-format.
+          prepend_args = { '--fallback-style=none' },
+        },
         zigfmt = {
           command = 'zig',
           args = { 'fmt', '--stdin' },
@@ -30,6 +34,8 @@ return {
       -- Define formatters by filetype
       local formatters_by_ft = {
         lua = { 'stylua' },
+        c = { 'clang_format' },
+        cpp = { 'clang_format' },
         go = { 'gofmt' },
         javascript = { 'prettier' },
         typescript = { 'prettier' },

@@ -41,7 +41,7 @@ The configuration follows a clean separation of concerns:
 Plugin configurations are modular and organized by purpose:
 
 - `completion.lua` - nvim-cmp with LSP, snippet, buffer, and path sources
-- `debug.lua` - DAP debugging for Go, Python, Zig
+- `debug.lua` - DAP debugging for C/C++, Go, Python, Zig
 - `editor.lua` - Core editing plugins (Neo-tree, Harpoon, Trouble)
 - `formatting.lua` - Conform.nvim with language-specific formatters
 - `git.lua` - Git integration (Gitsigns, Neogit, conflict resolution)
@@ -65,6 +65,7 @@ The configuration is optimized for:
 
 **Programming Languages:**
 
+- C with clangd (clang-tidy diagnostics), clang-format, and debugging (lldb-dap)
 - Go with debugging (delve) and testing
 - Python with debugging (debugpy) and testing
 - Zig with LSP and debugging (LLDB)
@@ -112,7 +113,7 @@ Full debugging support with visual interface:
 
 - Go: Delve debugger integration
 - Python: debugpy with virtual environment support
-- Zig: LLDB integration
+- C/C++ and Zig: LLDB integration (`xcrun lldb-dap`)
 
 ### Testing Integration
 

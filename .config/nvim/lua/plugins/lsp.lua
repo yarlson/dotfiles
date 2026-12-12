@@ -60,6 +60,13 @@ return {
         buf_keymap('n', '<leader>f', function()
           vim.lsp.buf.format { async = true }
         end, { desc = 'Format Document' })
+        buf_keymap('n', '<leader>ih', function()
+          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = bufnr }, { bufnr = bufnr })
+        end, { desc = 'Toggle Inlay Hints' })
+
+        if client.name == 'clangd' then
+          buf_keymap('n', '<leader>ch', '<cmd>LspClangdSwitchSourceHeader<CR>', { desc = 'Switch Source/Header' })
+        end
 
         -- Debug keymaps (only if dap is available)
         local dap_ok, dap = pcall(require, 'dap')
@@ -86,6 +93,12 @@ return {
 
       -- Server configuration table
       local server_configs = {
+        clangd = {
+          cmd = { 'clangd', '--background-index', '--clang-tidy', '--completion-style=detailed' },
+          init_options = {
+            fallbackFlags = { '-Wall', '-Wextra' },
+          },
+        },
         dockerls = {},
         eslint = {},
         gopls = {},
@@ -216,11 +229,19 @@ return {
       -- Use vim.lsp.config for Neovim 0.11+ native LSP configuration
       for server_name, config in pairs(server_configs) do
         config.capabilities = capabilities
-        config.on_attach = on_attach
 
         -- Use vim.lsp.config to define the server configuration
         vim.lsp.config[server_name] = config
       end
+
+      -- A config on_attach would replace the one nvim-lspconfig ships for the server,
+      -- such as the clangd commands LspClangdSwitchSourceHeader and LspClangdShowSymbolInfo.
+      vim.api.nvim_create_autocmd('LspAttach', {
+        group = vim.api.nvim_create_augroup('UserLspAttach', { clear = true }),
+        callback = function(args)
+          on_attach(vim.lsp.get_client_by_id(args.data.client_id), args.buf)
+        end,
+      })
 
       require('mason-lspconfig').setup {
         ensure_installed = vim.tbl_keys(server_configs),
